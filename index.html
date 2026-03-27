@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiftCloud Development — Premium Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NEW: GALACTIC CRYSTAL STORM BACKGROUND -->
+    <div class="galactic-bg">
+        <div class="stars-layer-1"></div>
+        <div class="stars-layer-2"></div>
+        <div class="shooting-stars" id="shootingStars"></div>
+        <div class="galaxy-core"></div>
+        <div class="nebula-cloud"></div>
+        <div class="crystal-container">
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+        </div>
+        <div class="energy-wave"></div>
+        <div class="particle-field" id="particleField"></div>
+        <div class="grid-floor"></div>
+    </div>
+    
+    <div class="container">
+        <nav class="glass-nav">
+            <div class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>RIFTCLOUD</span>
+                <span class="logo-badge">PREMIUM</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#packages" class="nav-link">Packages</a>
+                <a href="tracking.html" class="nav-link">Track Order</a>
+            </div>
+            <div class="nav-buttons">
+                <a href="https://discord.gg/rCzR5X9KR6" class="discord-btn" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+                <button class="staff-btn" id="staffLoginBtn"><i class="fas fa-user-shield"></i> Staff</button>
+            </div>
+        </nav>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <div class="crystal-badge"><i class="fas fa-crown"></i> PREMIUM SERVICES</div>
+                <h1 class="glow-text"><span class="rift-text">RIFTCLOUD</span><span class="dev-text">Development Studio</span></h1>
+                <p class="hero-desc">Premium Discord Bots • Custom Servers • Professional Websites</p>
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="scrollToPackages()"><i class="fas fa-gem"></i> View Packages</button>
+                    <a href="tracking.html" class="secondary-btn"><i class="fas fa-search"></i> Track Order</a>
+                </div>
+                <div class="stats-badge">
+                    <div class="stat"><span class="stat-number">1000+</span><span class="stat-label">Clients Served</span></div>
+                    <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Discord Bots</span></div>
+                    <div class="stat"><span class="stat-number">200+</span><span class="stat-label">Websites</span></div>
+                </div>
+            </div>
+            <div class="hero-crystal">
+                <div class="floating-crystal"><i class="fas fa-crown"></i></div>
+            </div>
+        </section>
+        
+        <section class="services-section" id="services">
+            <h2 class="section-title"><i class="fas fa-bolt"></i> Our Premium Services <i class="fas fa-bolt"></i></h2>
+            <div class="services-grid">
+                <div class="service-card premium-card">
+                    <div class="card-icon"><i class="fab fa-discord"></i></div>
+                    <h3>Custom Discord Bot</h3>
+                    <p>Advanced bots with moderation, economy, music, ticket system</p>
+                    <div class="price-range">₹99 - ₹299</div>
+                    <button class="buy-btn" onclick="openPayment('Custom Discord Bot', 199)">Order Now</button>
+                </div>
+                <div class="service-card premium-card">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <h3>Discord Server Setup</h3>
+                    <p>Complete server setup with roles, channels, bots, automation</p>
+                    <div class="price-range">₹99 - ₹199</div>
+                    <button class="buy-btn" onclick="openPayment('Discord Server Setup', 149)">Order Now</button>
+                </div>
+                <div class="service-card premium-card">
+                    <div class="card-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Custom Website</h3>
+                    <p>Professional websites with admin panel and payment integration</p>
+                    <div class="price-range">₹99 - ₹399</div>
+                    <button class="buy-btn" onclick="openPayment('Custom Website', 299)">Order Now</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="packages-section" id="packages">
+            <h2 class="section-title"><i class="fas fa-crown"></i> Premium Packages <i class="fas fa-crown"></i></h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-badge">STARTER</div>
+                    <div class="package-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Basic Bot</h3>
+                    <div class="price">₹99<span>/one-time</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Custom Discord Bot</li>
+                        <li><i class="fas fa-check"></i> 5 Custom Commands</li>
+                        <li><i class="fas fa-check"></i> 24/7 Hosting</li>
+                    </ul>
+                    <button class="package-btn" onclick="openPayment('Basic Bot', 99)">Order Now</button>
+                </div>
+                <div class="package-card popular">
+                    <div class="popular-badge">🔥 MOST POPULAR</div>
+                    <div class="package-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Pro Bundle</h3>
+                    <div class="price">₹299<span>/one-time</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Custom Discord Bot</li>
+                        <li><i class="fas fa-check"></i> Discord Server Setup</li>
+                        <li><i class="fas fa-check"></i> Custom Website</li>
+                        <li><i class="fas fa-check"></i> Premium Support</li>
+                    </ul>
+                    <button class="package-btn" onclick="openPayment('Pro Bundle', 299)">Order Now</button>
+                </div>
+                <div class="package-card">
+                    <div class="package-badge">ULTIMATE</div>
+                    <div class="package-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Ultimate Bundle</h3>
+                    <div class="price">₹499<span>/one-time</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Everything in Pro</li>
+                        <li><i class="fas fa-check"></i> Full Website + Admin Panel</li>
+                        <li><i class="fas fa-check"></i> Lifetime Support</li>
+                    </ul>
+                    <button class="package-btn" onclick="openPayment('Ultimate Bundle', 499)">Order Now</button>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-dragon"></i>
+                    <span>RIFTCLOUD</span>
+                    <small>Development Studio</small>
+                </div>
+                <div class="footer-info">
+                    <p><i class="fas fa-phone-alt"></i> UPI ID: <strong>johnsbiju@fam</strong></p>
+                    <p><i class="fab fa-discord"></i> Support: discord.gg/rCzR5X9KR6</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="tracking.html">Track Order</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 RiftCloud Development Studio — Premium Services | All UPI Apps Accepted</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Payment Modal -->
+    <div id="upiModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-qrcode"></i> Pay with UPI</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="payment-details">
+                    <p><strong>Service:</strong> <span id="modalService">-</span></p>
+                    <p><strong>Amount:</strong> ₹<span id="modalAmount">-</span></p>
+                </div>
+                <div class="qr-container">
+                    <h3>Scan QR Code</h3>
+                    <div id="qrCode"></div>
+                    <p class="upi-id">UPI ID: <strong>johnsbiju@fam</strong></p>
+                </div>
+                <div class="payment-confirmation">
+                    <label><input type="checkbox" id="paymentConfirmed"> I have completed the payment</label>
+                    <input type="text" id="customerDiscord" placeholder="Your Discord Username" class="discord-input">
+                    <input type="email" id="customerEmail" placeholder="Your Email (for invoice)" class="discord-input">
+                    <button id="confirmPaymentBtn" class="confirm-btn" onclick="confirmPayment()" disabled>Confirm Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Staff Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-shield"></i> Staff Login</h2>
+                <span class="close-login">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <input type="text" id="username" placeholder="Username" class="staff-input">
+                    <input type="password" id="password" placeholder="Password" class="staff-input">
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Staff Dashboard Modal -->
+    <div id="staffPanelModal" class="modal staff-panel">
+        <div class="modal-content staff-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-line"></i> Staff Dashboard</h2>
+                <div class="header-buttons">
+                    <button id="adminSettingsBtn" class="admin-settings-btn" style="display: none;"><i class="fas fa-cog"></i> Admin Settings</button>
+                    <span class="close-staff">&times;</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="staff-stats">
+                    <div class="stat-box"><h3>Total Orders</h3><p id="totalOrders">0</p></div>
+                    <div class="stat-box"><h3>Pending</h3><p id="pendingOrders">0</p></div>
+                    <div class="stat-box"><h3>Completed</h3><p id="completedOrders">0</p></div>
+                    <div class="stat-box"><h3>Revenue</h3><p id="totalRevenue">₹0</p></div>
+                </div>
+                <div class="orders-list" id="ordersTable"></div>
+                <div class="dashboard-actions">
+                    <button id="changePasswordBtn" class="change-password-btn"><i class="fas fa-key"></i> Change Password</button>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Settings Modal -->
+    <div id="adminSettingsModal" class="modal">
+        <div class="modal-content admin-settings-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-users-cog"></i> Admin Management</h2>
+                <span class="close-admin">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="add-admin-section">
+                    <h3>Add New Admin</h3>
+                    <input type="text" id="newAdminUsername" placeholder="Username" class="admin-input">
+                    <input type="password" id="newAdminPassword" placeholder="Password" class="admin-input">
+                    <select id="newAdminRole" class="admin-select">
+                        <option value="manager">Manager</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                    <button onclick="addAdmin()" class="add-admin-btn">Add Admin</button>
+                </div>
+                <div class="admins-list">
+                    <h3>Current Administrators</h3>
+                    <div id="adminsTable"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content change-password-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Change Password</h2>
+                <span class="close-password">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="password-form">
+                    <input type="password" id="currentPassword" placeholder="Current Password" class="admin-input">
+                    <input type="password" id="newPassword" placeholder="New Password" class="admin-input">
+                    <input type="password" id="confirmPassword" placeholder="Confirm New Password" class="admin-input">
+                    <button onclick="changePassword()" class="change-pwd-btn">Update Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Order Modal -->
+    <div id="editOrderModal" class="modal">
+        <div class="modal-content edit-order-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Order</h2>
+                <span class="close-edit">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editOrderId">
+                <div class="edit-form-group">
+                    <label>Service</label>
+                    <input type="text" id="editService" class="admin-input">
+                </div>
+                <div class="edit-form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="editAmount" class="admin-input">
+                </div>
+                <div class="edit-form-group">
+                    <label>Status</label>
+                    <select id="editStatus" class="admin-select">
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="edit-form-group">
+                    <label>Customer Discord</label>
+                    <input type="text" id="editCustomerName" class="admin-input">
+                </div>
+                <button onclick="saveOrderEdit()" class="save-edit-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Create shooting stars dynamically
+        const shootingStarsContainer = document.getElementById('shootingStars');
+        for (let i = 0; i < 15; i++) {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 10 + 's';
+            star.style.animationDuration = 2 + Math.random() * 2 + 's';
+            shootingStarsContainer.appendChild(star);
+        }
+        
+        // Create floating particles
+        const particleField = document.getElementById('particleField');
+        for (let i = 0; i < 150; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 4 + 2;
+            const duration = Math.random() * 12 + 6;
+            const drift = (Math.random() - 0.5) * 300;
+            const left = Math.random() * 100;
+            particle.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${left}%;
+                --drift: ${drift};
+                animation-duration: ${duration}s;
+                animation-delay: ${Math.random() * 10}s;
+            `;
+            particleField.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

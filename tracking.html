@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - RiftCloud Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tracking Page Specific Styles */
+        .tracking-section {
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+
+        .tracking-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tracking-input-box {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .tracking-input-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1rem;
+            padding: 0.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .tracking-input-group i {
+            font-size: 1.5rem;
+            color: #00ffff;
+            padding-left: 1rem;
+        }
+
+        .tracking-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0.8rem;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .tracking-input:focus {
+            outline: none;
+        }
+
+        .track-btn {
+            background: linear-gradient(135deg, #00ffff, #ff66ff);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.8rem;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .track-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .tracking-hint {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #aaa;
+            text-align: center;
+        }
+
+        .order-result {
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .order-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .order-header {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 102, 255, 0.1));
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .order-id-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .order-id-box i {
+            color: #00ffff;
+            font-size: 1.5rem;
+        }
+
+        .order-status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: bold;
+        }
+
+        .status-pending { background: #ff9900; color: #000; }
+        .status-processing { background: #00ffff; color: #000; }
+        .status-completed { background: #00ff00; color: #000; }
+    </style>
+</head>
+<body>
+    <!-- GALACTIC CRYSTAL STORM BACKGROUND -->
+    <div class="galactic-bg">
+        <div class="stars-layer-1"></div>
+        <div class="stars-layer-2"></div>
+        <div class="shooting-stars" id="shootingStars"></div>
+        <div class="galaxy-core"></div>
+        <div class="nebula-cloud"></div>
+        <div class="crystal-container">
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+            <div class="floating-crystal-bg"></div>
+        </div>
+        <div class="energy-wave"></div>
+        <div class="particle-field" id="particleField"></div>
+        <div class="grid-floor"></div>
+    </div>
+    
+    <div class="container">
+        <nav class="glass-nav">
+            <div class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>RIFTCLOUD</span>
+                <span class="logo-badge">TRACKING</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tracking.html" class="nav-link active">Track Order</a>
+            </div>
+            <div class="nav-buttons">
+                <a href="https://discord.gg/rCzR5X9KR6" class="discord-btn" target="_blank"><i class="fab fa-discord"></i> Support</a>
+            </div>
+        </nav>
+        
+        <section class="tracking-section">
+            <h1 class="section-title"><i class="fas fa-search"></i> Track Your Order <i class="fas fa-search"></i></h1>
+            
+            <div class="tracking-container">
+                <div class="tracking-input-box">
+                    <div class="tracking-input-group">
+                        <i class="fas fa-ticket-alt"></i>
+                        <input type="text" id="trackingId" placeholder="Enter Order ID (e.g., RIFT1234567890)" class="tracking-input">
+                        <button onclick="trackOrder()" class="track-btn"><i class="fas fa-search"></i> Track</button>
+                    </div>
+                    <p class="tracking-hint">Order ID was sent to your email after payment confirmation</p>
+                </div>
+                
+                <div id="orderResult" class="order-result" style="display: none;"></div>
+                <div id="orderNotFound" class="order-not-found" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Order Not Found</h3>
+                    <p>Please check your Order ID and try again.</p>
+                    <p>Contact support on Discord if you need help: <strong>discord.gg/rCzR5X9KR6</strong></p>
+                </div>
+            </div>
+        </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-dragon"></i>
+                <span>RIFTCLOUD</span>
+                <small>Development Studio</small>
+            </div>
+            <div class="footer-info">
+                <p><i class="fas fa-phone-alt"></i> UPI ID: <strong>johnsbiju@fam</strong></p>
+                <p><i class="fab fa-discord"></i> Support: discord.gg/rCzR5X9KR6</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="tracking.html">Track Order</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 RiftCloud Development Studio — Premium Services | All UPI Apps Accepted</p>
+        </div>
+    </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+<script>
+    // Create shooting stars dynamically
+    const shootingStarsContainer = document.getElementById('shootingStars');
+    if (shootingStarsContainer) {
+        for (let i = 0; i < 15; i++) {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 10 + 's';
+            star.style.animationDuration = 2 + Math.random() * 2 + 's';
+            shootingStarsContainer.appendChild(star);
+        }
+    }
+    
+    // Create floating particles
+    const particleField = document.getElementById('particleField');
+    if (particleField) {
+        for (let i = 0; i < 150; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 4 + 2;
+            const duration = Math.random() * 12 + 6;
+            const drift = (Math.random() - 0.5) * 300;
+            const left = Math.random() * 100;
+            particle.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${left}%;
+                --drift: ${drift};
+                animation-duration: ${duration}s;
+                animation-delay: ${Math.random() * 10}s;
+            `;
+            particleField.appendChild(particle);
+        }
+    }
+    
+    // ========== TRACKING FUNCTIONS ==========
+    function getOrderById(orderId) {
+        const orders = JSON.parse(localStorage.getItem('riftcloud_orders')) || [];
+        return orders.find(o => o.id === orderId);
+    }
+    
+    function trackOrder() {
+        const orderId = document.getElementById('trackingId').value.trim();
+        if (!orderId) {
+            alert('Please enter an Order ID');
+            return;
+        }
+        
+        const order = getOrderById(orderId);
+        const resultDiv = document.getElementById('orderResult');
+        const notFoundDiv = document.getElementById('orderNotFound');
+        
+        if (order) {
+            displayOrderDetails(order);
+            resultDiv.style.display = 'block';
+            notFoundDiv.style.display = 'none';
+        } else {
+            resultDiv.style.display = 'none';
+            notFoundDiv.style.display = 'block';
+        }
+    }
+
+function displayOrderDetails(order) {
+    const statusOrder = ['pending', 'payment_confirmed', 'processing', 'completed'];
+    const currentIndex = statusOrder.includes(order.status) ? statusOrder.indexOf(order.status) : 0;
+    
+    const steps = [
+        { label: 'Order Placed', icon: 'fa-shopping-cart', status: 'pending' },
+        { label: 'Payment Confirmed', icon: 'fa-check-circle', status: 'payment_confirmed' },
+        { label: 'In Development', icon: 'fa-code', status: 'processing' },
+        { label: 'Completed', icon: 'fa-check-double', status: 'completed' }
+    ];
+    
+    let stepsHtml = '';
+    steps.forEach((step, index) => {
+        let stepClass = '';
+        let stepDate = '-';
+        
+        if (index < currentIndex) {
+            stepClass = 'completed';
+        } else if (index === currentIndex) {
+            stepClass = 'active';
+        }
+        
+        const historyItem = order.statusHistory?.find(h => h.status === step.status);
+        if (historyItem) {
+            stepDate = new Date(historyItem.timestamp).toLocaleDateString();
+        } else if (index === 0 && order.timestamp) {
+            stepDate = new Date(order.timestamp).toLocaleDateString();
+        }
+        
+        stepsHtml += `
+            <div class="step ${stepClass}">
+                <div class="step-icon"><i class="fas ${step.icon}"></i></div>
+                <div class="step-label">${step.label}</div>
+                <div class="step-date">${stepDate}</div>
+            </div>
+        `;
+    });
+    
+    const html = `
+        <div class="order-card">
+            <div class="order-header">
+                <div class="order-id-box">
+                    <i class="fas fa-receipt"></i>
+                    <span>${order.id}</span>
+                </div>
+                <div class="order-status-badge status-${order.status}">${order.status.toUpperCase()}</div>
+            </div>
+            <div class="order-progress">
+                <div class="progress-steps">${stepsHtml}</div>
+            </div>
+            <div class="order-details">
+                <h3><i class="fas fa-info-circle"></i> Order Details</h3>
+                <div class="details-grid">
+                    <div class="detail-item"><span class="detail-label">Service:</span><span class="detail-value">${order.service}</span></div>
+                    <div class="detail-item"><span class="detail-label">Amount:</span><span class="detail-value">₹${order.amount}</span></div>
+                    <div class="detail-item"><span class="detail-label">Order Date:</span><span class="detail-value">${new Date(order.timestamp).toLocaleString()}</span></div>
+                    <div class="detail-item"><span class="detail-label">Transaction ID:</span><span class="detail-value">${order.transactionId || 'N/A'}</span></div>
+                    <div class="detail-item"><span class="detail-label">Discord Username:</span><span class="detail-value">${order.customerName || 'N/A'}</span></div>
+                    <div class="detail-item"><span class="detail-label">Email:</span><span class="detail-value">${order.customerEmail || 'N/A'}</span></div>
+                </div>
+            </div>
+            <div class="invoice-actions">
+                <button class="invoice-btn" onclick="downloadInvoice('${order.id}')"><i class="fas fa-download"></i> Download Invoice</button>
+                <button class="print-btn" onclick="printInvoice('${order.id}')"><i class="fas fa-print"></i> Print Invoice</button>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('orderResult').innerHTML = html;
+    window.currentOrderForInvoice = order;
+}
+        
+        function generateInvoiceHTML(order) {
+            const date = new Date(order.timestamp);
+            const invoiceNumber = `INV-${order.id}`;
+            
+            return `
+                <div id="invoice-print-area" style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; background: white; color: #1a1a2e; padding: 2rem; border-radius: 10px;">
+                    <div style="text-align: center; border-bottom: 2px solid #00ffff; padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                        <h1 style="color: #00ffff; margin-bottom: 0.5rem;">RIFTCLOUD DEVELOPMENT</h1>
+                        <p style="color: #666;">Premium Discord & Minecraft Services</p>
+                        <p style="color: #666;">UPI: johnsbiju@fam | Discord: discord.gg/rCzR5X9KR6</p>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                        <div><h3 style="color: #333;">INVOICE</h3><p><strong>Invoice No:</strong> ${invoiceNumber}</p><p><strong>Date:</strong> ${date.toLocaleDateString()}</p><p><strong>Order ID:</strong> ${order.id}</p></div>
+                        <div style="text-align: right;"><h3 style="color: #333;">Bill To:</h3><p><strong>Discord:</strong> ${order.customerName || 'N/A'}</p><p><strong>Email:</strong> ${order.customerEmail || 'N/A'}</p></div>
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                        <thead><tr style="background: #f5f5f5;"><th style="padding: 0.75rem; text-align: left;">Item</th><th style="padding: 0.75rem; text-align: left;">Qty</th><th style="padding: 0.75rem; text-align: right;">Amount</th></tr></thead>
+                        <tbody><tr><td style="padding: 0.75rem;">${order.service}</td><td style="padding: 0.75rem;">1</td><td style="padding: 0.75rem; text-align: right;">₹${order.amount}</td></tr>
+                        <tr style="font-weight: bold;"><td colspan="2" style="padding: 0.75rem; text-align: right;">Total:</td><td style="padding: 0.75rem; text-align: right;">₹${order.amount}</td></tr></tbody>
+                    </table>
+                    <div style="margin: 2rem 0;"><h3 style="color: #333;">Payment Details</h3><p><strong>Transaction ID:</strong> ${order.transactionId || 'N/A'}</p><p><strong>Payment Method:</strong> UPI (johnsbiju@fam)</p><p><strong>Status:</strong> ${order.status === 'completed' ? 'Paid' : order.status === 'pending' ? 'Pending' : 'Processing'}</p></div>
+                    <div style="margin: 2rem 0; padding: 1rem; background: #f9f9f9; border-left: 4px solid #00ffff;"><h3 style="color: #333;">Order Status</h3><p><strong>Current Status:</strong> ${order.status.toUpperCase()}</p><p><strong>Estimated Delivery:</strong> ${order.status === 'completed' ? 'Delivered' : order.status === 'processing' ? '2-3 days' : 'Within 24-48 hours'}</p></div>
+                    <div style="text-align: center; margin-top: 2rem; color: #666;"><p>Thank you for choosing RiftCloud Development!</p><p>For support: discord.gg/rCzR5X9KR6</p></div>
+                </div>
+            `;
+        }
+        
+        function downloadInvoice(orderId) {
+            const order = getOrderById(orderId);
+            if (!order) { alert('Order not found!'); return; }
+            const invoiceHTML = generateInvoiceHTML(order);
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`<html><head><title>Invoice - ${order.id}</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>body{margin:0;padding:20px;}@media print{body{margin:0;padding:0;}.no-print{display:none;}}</style></head><body>${invoiceHTML}<div class="no-print" style="text-align:center;margin-top:20px;"><button onclick="window.print()" style="padding:10px 20px;background:#00ffff;border:none;border-radius:5px;cursor:pointer;margin-right:10px;"><i class="fas fa-print"></i> Print</button><button onclick="window.close()" style="padding:10px 20px;background:#ff4444;border:none;border-radius:5px;cursor:pointer;color:white;">Close</button></div></body></html>`);
+            printWindow.document.close();
+        }
+        
+        function printInvoice(orderId) {
+            const order = getOrderById(orderId);
+            if (!order) { alert('Order not found!'); return; }
+            const invoiceHTML = generateInvoiceHTML(order);
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`<html><head><title>Invoice - ${order.id}</title><style>body{margin:0;padding:20px;}@media print{body{margin:0;padding:0;}}</style></head><body>${invoiceHTML}</body></html>`);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        // Auto-track from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id');
+        if (orderId) {
+            document.getElementById('trackingId').value = orderId;
+            trackOrder();
+        }
+    </script>
+</body>
+</html>
